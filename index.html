@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aditya Muley — Data Scientist, Strategist, Builder</title>
+  <meta name="description" content="Portfolio of Aditya Muley — MSc Data Science at the University of Edinburgh. Data scientist, strategist, and builder." />
+
+  <meta name="theme-color" content="#060916">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" media="print" onload="this.media='all'">
+
+  <style>
+    :root {
+      --bg-paper: #060916;
+      --text-ink: #f4f6fc;
+      --text-muted: #aab5c8;
+      --border-hairline: #253147;
+    }
+
+    html, body {
+      background-color: var(--bg-paper);
+      color: var(--text-ink);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* Custom subtle range slider styling for the generative control panel */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 3px;
+      background: #253147;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: #f4f6fc;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 12px;
+      height: 12px;
+      border: none;
+      border-radius: 999px;
+      background: #f4f6fc;
+      cursor: pointer;
+    }
+
+    /* Smooth accordion expansion for Garden items */
+    .garden-details {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.28s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.22s ease;
+      opacity: 0;
+    }
+    .garden-item[data-open="true"] .garden-details {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+    .garden-details-inner {
+      overflow: hidden;
+    }
+
+    /* Gentle scroll indicator bounce */
+    @keyframes floatDown {
+      0%, 100% { transform: translateY(0); opacity: 0.55; }
+      50% { transform: translateY(5px); opacity: 1; }
+    }
+    .animate-float-down {
+      animation: floatDown 2.2s ease-in-out infinite;
+    }
+
+    /* Print / Save PDF styles: clean editorial CV output */
+    @media print {
+      header, #hero, #control-panel, #garden, #about, footer, .no-print {
+        display: none !important;
+      }
+      body {
+        background: #FFFFFF !important;
+        color: #f4f6fc !important;
+      }
+      #cv {
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        border: none !important;
+        max-width: 100% !important;
+      }
+      .print-header {
+        display: block !important;
+      }
+    }
+    .print-header {
+      display: none;
+    }
+*{box-sizing:border-box;margin:0;padding:0;border:0 solid var(--border-hairline)}
+html{color-scheme:dark;scroll-behavior:smooth;scroll-padding-top:70px}
+body{line-height:1.55}a,button{color:inherit;text-decoration:none;cursor:pointer}button{font:inherit;background:none}button,a{transition:color .2s,background .2s,border-color .2s}
+:focus-visible{outline:2px solid #67eed7!important;outline-offset:4px}
+svg{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.flex-col{flex-direction:column}.items-center{align-items:center}.justify-between{justify-content:space-between}.justify-center{justify-content:center}.flex-wrap{flex-wrap:wrap}.shrink-0{flex-shrink:0}.grid{display:grid}.grid-cols-5{grid-template-columns:repeat(5,1fr)}.grid-cols-3{grid-template-columns:repeat(3,1fr)}.hidden{display:none}.w-full{width:100%}.text-left{text-align:left}.inline-block{display:inline-block}
+.font-mono,header nav{font-family:Consolas,'Courier New',monospace}.uppercase{text-transform:uppercase}.text-slateMuted{color:var(--text-muted)}.text-ink,a:hover,button:hover{color:var(--text-ink)}.bg-ink{background:#b0f4df;color:#08121b}.bg-ink:hover{color:#051422;background:#dcfff6}.border-ink{border-color:#b0f4df}
+.border{border-width:1px}.border-t{border-top-width:1px}.border-b,.garden-item{border-bottom-width:1px}.rounded-full{border-radius:40px}.rounded-md{border-radius:6px}.text-xs{font-size:12px}.text-sm{font-size:14px}.text-lg{font-size:18px}.text-3xl{font-size:34px}.leading-relaxed{line-height:1.8}.tracking-widest,.tracking-wider,h3{letter-spacing:.11em}.underline{text-decoration:underline;text-underline-offset:4px}.list-inside{list-style-position:inside}.mx-auto{margin-inline:auto}
+.px-4{padding-inline:1rem}
+.h-14{height:3.5rem}
+.gap-3{gap:0.75rem}
+.gap-2\.5{gap:0.625rem}
+.w-4{width:1rem}
+.h-4{height:1rem}
+.gap-2{gap:0.5rem}
+.p-0\.5{padding:0.125rem}
+.px-2\.5{padding-inline:0.625rem}
+.py-1{padding-block:0.25rem}
+.gap-5{gap:1.25rem}
+.w-8{width:2rem}
+.h-8{height:2rem}
+.gap-6{gap:1.5rem}
+.py-2{padding-block:0.5rem}
+.p-4{padding:1rem}
+.pb-3{padding-bottom:0.75rem}
+.mb-3{margin-bottom:0.75rem}
+.w-2{width:0.5rem}
+.h-2{height:0.5rem}
+.px-1\.5{padding-inline:0.375rem}
+.py-0\.5{padding-block:0.125rem}
+.space-y-4>*+*{margin-top:1rem}
+.space-y-2\.5>*+*{margin-top:0.625rem}
+.mb-1{margin-bottom:0.25rem}
+.pt-3{padding-top:0.75rem}
+.px-2{padding-inline:0.5rem}
+.gap-1{gap:0.25rem}
+.px-1{padding-inline:0.25rem}
+.pt-1{padding-top:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.px-6{padding-inline:1.5rem}
+.py-12{padding-block:3rem}
+.mb-4{margin-bottom:1rem}
+.gap-1\.5{gap:0.375rem}
+.px-5{padding-inline:1.25rem}
+.py-20{padding-block:5rem}
+.gap-4{gap:1rem}
+.mb-10{margin-bottom:2.5rem}
+.mb-2{margin-bottom:0.5rem}
+.px-3{padding-inline:0.75rem}
+.mb-8{margin-bottom:2rem}
+.space-y-5>*+*{margin-top:1.25rem}
+.pt-2{padding-top:0.5rem}
+.mb-6{margin-bottom:1.5rem}
+.pb-4{padding-bottom:1rem}
+.mt-1{margin-top:0.25rem}
+.mb-12{margin-bottom:3rem}
+.px-3\.5{padding-inline:0.875rem}
+.py-1\.5{padding-block:0.375rem}
+.w-3\.5{width:0.875rem}
+.h-3\.5{height:0.875rem}
+.space-y-14>*+*{margin-top:3.5rem}
+.space-y-7>*+*{margin-top:1.75rem}
+.mt-2{margin-top:0.5rem}
+.mt-1\.5{margin-top:0.375rem}
+.my-6{margin-block:1.5rem}
+.space-y-8>*+*{margin-top:2rem}
+.pt-0\.5{padding-top:0.125rem}
+.space-y-6>*+*{margin-top:1.5rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.space-y-1\.5>*+*{margin-top:0.375rem}
+.py-10{padding-block:2.5rem}
+.mt-8{margin-top:2rem}
+.py-4{padding-block:1rem}
+.mt-0\.5{margin-top:0.125rem}
+.pb-5{padding-bottom:1.25rem}
+.pl-0{padding-left:0rem}
+.pr-2{padding-right:0.5rem}
+.space-y-3>*+*{margin-top:0.75rem}
+
+[class~="text-[10px]"],[class~="text-[11px]"]{font-size:11px}
+header{position:fixed;inset:0 0 auto;z-index:40;border:none!important;background:linear-gradient(#060a17b3,transparent)}
+header.scrolled{background:#080e1df2;backdrop-filter:blur(16px)}
+header>div{height:74px;padding-inline:3.3vw}header>nav{display:none!important}header nav{display:flex!important;gap:24px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#e1e6f0}
+header>div>a{font:900 26px Arial;letter-spacing:-2px}
+[role=group]{position:absolute;left:50%;transform:translateX(-50%);background:#0d142481;border-color:#ffffff25;backdrop-filter:blur(12px)}
+[role=group] button{padding:6px 16px;text-transform:uppercase;font-weight:bold;letter-spacing:.06em}
+[role=group] [aria-pressed=true]{background:#ffffff1a;color:white}
+#btn-toggle-panel{font-size:20px;color:white;margin-left:12px}
+#hero{height:100svh;min-height:450px;position:relative;overflow:hidden;background:#060916}
+canvas,#hero:after{position:absolute;inset:0;width:100%;height:100%}
+#hero:after{content:"";pointer-events:none;background:linear-gradient(90deg,#06091655,transparent 55%),linear-gradient(transparent 74%,#06091655)}
+.hero-scrim{position:absolute;left:3.3vw;bottom:6.5vh;z-index:1;width:min(64vw,680px);padding:clamp(30px,3.8vw,54px) clamp(32px,4.8vw,66px);border:1px solid #ffffff14;background:#070b18d9;backdrop-filter:blur(20px);border-radius:20px;pointer-events:none}
+.hero-scrim h1{font:900 clamp(46px,5.65vw,82px)/1.07 'Outfit','Arial Black',Arial,sans-serif;letter-spacing:-.045em;margin-bottom:10px}
+.hero-scrim p{font-size:clamp(17px,2vw,24px);color:#c3cad7}
+#hero>a{position:absolute;right:4vw;bottom:7vh;z-index:2;color:white;letter-spacing:.15em}
+#control-panel{position:fixed;z-index:50;top:76px;right:3vw;width:min(318px,94vw);max-height:calc(100svh - 90px);overflow:auto;border-radius:18px;background:#0d1527f7;box-shadow:0 15px 55px #0006;scrollbar-width:thin}
+.studio-slider{background:#384658!important;accent-color:#88e8cd}.studio-slider::-webkit-slider-thumb{background:#88e8cd!important}
+main,footer>div{max-width:960px;margin:auto;padding-inline:6vw}main{max-width:1040px}
+main section>div:first-child,footer>div{flex-direction:row;align-items:center}h2{font:700 46px 'Outfit',Arial;letter-spacing:-.04em}h3,.garden-trigger span.lowercase{color:#8fe6ce}
+.garden-trigger{padding:24px 0}.garden-trigger>div{flex-direction:row;gap:16px}.garden-trigger:hover,.garden-item[data-open=true] .garden-trigger{color:#9aead9}.garden-details-inner{min-height:0}
+#about p,#cv p,.garden-details{color:#c2cada;line-height:1.75}#cv .grid{grid-template-columns:150px 1fr;gap:24px}#cv span.border{background:#111a2a}
+@media(max-width:760px){
+header>div{height:60px;padding-inline:18px}header nav{gap:14px;font-size:11px}header>div>a{font-size:22px}
+header>div>div>nav{display:none!important}header>nav{display:flex!important;border:0!important;padding:0 0 12px;gap:28px}
+#control-panel{top:92px;max-height:calc(100svh - 102px)}
+.hero-scrim{left:5vw;width:90vw;padding:26px 22px;bottom:84px;border-radius:16px}
+.hero-scrim h1{font-size:clamp(32px,10.5vw,58px)}.hero-scrim p{font-size:clamp(14px,4vw,19px)}
+#hero>a{bottom:24px;right:50%;transform:translateX(50%);flex-direction:row}
+main section>div:first-child,footer>div,.garden-trigger>div{flex-direction:column;align-items:flex-start;gap:12px}
+#cv .grid{grid-template-columns:1fr;gap:6px}main section{padding-block:55px!important}h2{font-size:36px}
+}
+@media print{html{color-scheme:light}*{color:#171923!important;background:white!important;border-color:#ddd!important}#cv .grid{break-inside:avoid}#cv .space-y-14>*+*{margin-top:22px}#cv p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+@media(min-width:761px){.garden-trigger{flex-direction:row;align-items:baseline;gap:26px}.garden-trigger>div{align-items:baseline}}
+.garden-trigger>div:last-child{flex-direction:row}.garden-trigger .font-medium{font-weight:600;font-size:17px}
+.garden-item[data-open=false] .garden-details{visibility:hidden}.garden-details-inner{overflow:hidden}
+#control-panel button{font-size:11px}#control-panel input{margin:7px 0}
+@media(min-width:761px){header>nav.flex{display:none!important}}
+header>div>div{gap:16px}
+@media(max-width:760px){header>div>div>nav.hidden{display:none!important}}
+@media(max-width:440px){.hero-scrim h1{letter-spacing:-.05em}main{padding-inline:20px}}
+  </style>
+</head>
+<body class="bg-paper text-ink selection:bg-ink selection:text-paper">
+
+  <!-- ==================== STICKY MINIMALIST NAVIGATION ==================== -->
+  <header class="fixed top-0 left-0 right-0 z-40 bg-paper/80 backdrop-blur-md border-b border-hairline/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Left: Brand mark -->
+      <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+        <span aria-label="Aditya Muley">AM</span></a>
+
+      <!-- Center / Right: Mode toggle, Nav links, Settings gear -->
+      <div class="flex items-center gap-2 sm:gap-5">
+        <!-- Generative Canvas Mode Toggle -->
+        <div class="inline-flex items-center rounded-full border border-hairline bg-white/70 p-0.5 text-[11px] font-mono" role="group" aria-label="Generative Canvas Mode">
+          <button
+            id="btn-mode-vector"
+            type="button"
+            class="px-2.5 py-1 rounded-full transition-colors bg-ink text-paper"
+            aria-pressed="true"
+          >Vector</button>
+          <button
+            id="btn-mode-voronoi"
+            type="button"
+            class="px-2.5 py-1 rounded-full transition-colors text-slateMuted hover:text-ink"
+            aria-pressed="false"
+          >Voronoi</button>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="hidden sm:flex items-center gap-5 text-sm text-slateMuted">
+          <a href="#garden" class="hover:text-ink transition-colors">Garden</a>
+          <a href="#about" class="hover:text-ink transition-colors">About</a>
+          <a href="#cv" class="hover:text-ink transition-colors">CV</a>
+        </nav>
+
+        <!-- Settings Gear Button -->
+        <button
+          id="btn-toggle-panel"
+          type="button"
+          title="Canvas Parameters"
+          aria-label="Toggle generative canvas controls"
+          aria-expanded="false"
+          class="w-8 h-8 rounded-full border border-hairline bg-white/70 hover:bg-white hover:border-ink/30 flex items-center justify-center text-ink transition-all focus:outline-none"
+        >
+          <span class="text-sm leading-none" aria-hidden="true">⚙</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Mobile Navigation Row -->
+    <nav class="sm:hidden flex items-center justify-center gap-6 py-2 border-t border-hairline/60 text-xs text-slateMuted bg-paper/90">
+      <a href="#garden" class="hover:text-ink transition-colors">Garden</a>
+      <a href="#about" class="hover:text-ink transition-colors">About</a>
+      <a href="#cv" class="hover:text-ink transition-colors">CV</a>
+    </nav>
+  </header>
+
+  <!-- ==================== FLOATING GENERATIVE CONTROL PANEL ==================== -->
+  <aside
+    id="control-panel"
+    class="fixed top-[6.2rem] sm:top-16 right-3 sm:right-5 z-50 w-[290px] max-h-[calc(100vh-7.5rem)] overflow-y-auto rounded-2xl border border-hairline bg-paper/90 backdrop-blur-xl shadow-lg shadow-black/[0.04] p-4 text-xs transition-all duration-200 origin-top-right hidden"
+    aria-label="Generative art controls"
+  >
+    <div class="flex items-center justify-between pb-3 mb-3 border-b border-hairline">
+      <div class="flex items-center gap-2">
+        <span class="w-2 h-2 rounded-full bg-ink"></span>
+        <span id="panel-mode-label" class="font-mono uppercase tracking-wider text-[11px] font-medium text-ink">Vector Field</span>
+      </div>
+      <button id="btn-close-panel" type="button" class="text-slateMuted hover:text-ink font-mono text-xs px-1.5 py-0.5 rounded-md hover:bg-hairline/50" aria-label="Close panel">✕</button>
+    </div>
+
+    <!-- VECTOR MODE CONTROLS -->
+    <div id="controls-vector" class="space-y-4">
+      <!-- Particles -->
+      <div class="space-y-2.5">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Particles</div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Count</span><span id="val-v-count" class="font-mono text-slateMuted">3100</span></div>
+          <input id="in-v-count" type="range" min="400" max="4000" step="100" value="3100" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Speed</span><span id="val-v-speed" class="font-mono text-slateMuted">1.05</span></div>
+          <input id="in-v-speed" type="range" min="0.2" max="4.5" step="0.05" value="1.05" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Size</span><span id="val-v-size" class="font-mono text-slateMuted">1</span></div>
+          <input id="in-v-size" type="range" min="0.5" max="3.0" step="0.1" value="1" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Opacity</span><span id="val-v-opacity" class="font-mono text-slateMuted">0.8</span></div>
+          <input id="in-v-opacity" type="range" min="0.1" max="1.0" step="0.05" value="0.8" class="studio-slider" />
+        </div>
+      </div>
+
+      <!-- Trails -->
+      <div class="space-y-2.5 pt-3 border-t border-hairline">
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Trails</span>
+          <button id="btn-clear-canvas" type="button" class="font-mono text-[10px] px-2 py-0.5 rounded-md border border-hairline hover:border-ink/40 hover:bg-white transition-colors">Clear Canvas</button>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Fade Rate</span><span id="val-v-fade" class="font-mono text-slateMuted">0.08</span></div>
+          <input id="in-v-fade" type="range" min="0.01" max="0.20" step="0.01" value="0.08" class="studio-slider" />
+        </div>
+      </div>
+
+      <!-- Flow Geometry -->
+      <div class="space-y-2.5 pt-3 border-t border-hairline">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Flow Geometry</div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Scale</span><span id="val-v-scale" class="font-mono text-slateMuted">0.0038</span></div>
+          <input id="in-v-scale" type="range" min="0.001" max="0.012" step="0.0001" value="0.0038" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Turbulence</span><span id="val-v-turb" class="font-mono text-slateMuted">0.5</span></div>
+          <input id="in-v-turb" type="range" min="0.2" max="3.0" step="0.1" value="0.5" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Wind</span><span id="val-v-wind" class="font-mono text-slateMuted">2</span></div>
+          <input id="in-v-wind" type="range" min="-1.5" max="3" step="0.1" value="2" class="studio-slider" />
+        </div>
+      </div>
+
+      <!-- Mouse -->
+      <div class="space-y-2.5 pt-3 border-t border-hairline">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Mouse Field</div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Radius</span><span id="val-v-mrad" class="font-mono text-slateMuted">120</span></div>
+          <input id="in-v-mrad" type="range" min="40" max="300" step="10" value="120" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Force</span><span id="val-v-mforce" class="font-mono text-slateMuted">4</span></div>
+          <input id="in-v-mforce" type="range" min="-4.0" max="4.0" step="0.2" value="4" class="studio-slider" />
+        </div>
+      </div>
+
+      <!-- Color Palette & Color By -->
+      <div class="space-y-2.5 pt-3 border-t border-hairline">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Color</div>
+        <div class="grid grid-cols-5 gap-1" id="v-palette-group">
+          <button type="button" data-palette="terrain" class="palette-btn px-1 py-1 rounded-md border text-[10px] font-mono bg-ink text-paper border-ink">Terrain</button>
+          <button type="button" data-palette="weather" class="palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Weather</button>
+          <button type="button" data-palette="ocean" class="palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Ocean</button>
+          <button type="button" data-palette="fire" class="palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Fire</button>
+          <button type="button" data-palette="mono" class="palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Mono</button>
+        </div>
+        <div class="pt-1">
+          <div class="text-[11px] text-slateMuted mb-1.5">Color By</div>
+          <div class="grid grid-cols-3 gap-1" id="v-colorby-group">
+            <button type="button" data-colorby="angle" class="colorby-btn py-1 rounded-md border text-[10px] font-mono bg-ink text-paper border-ink">Flow Angle</button>
+            <button type="button" data-colorby="position" class="colorby-btn py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Position</button>
+            <button type="button" data-colorby="speed" class="colorby-btn py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Speed</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- VORONOI MODE CONTROLS -->
+    <div id="controls-voronoi" class="space-y-4 hidden">
+      <!-- Points -->
+      <div class="space-y-2.5">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Points</div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Count</span><span id="val-vor-count" class="font-mono text-slateMuted">72</span></div>
+          <input id="in-vor-count" type="range" min="15" max="90" step="1" value="72" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Speed</span><span id="val-vor-speed" class="font-mono text-slateMuted">0.6</span></div>
+          <input id="in-vor-speed" type="range" min="0.0" max="2.5" step="0.1" value="0.6" class="studio-slider" />
+        </div>
+      </div>
+
+      <!-- Appearance -->
+      <div class="space-y-2.5 pt-3 border-t border-hairline">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Appearance</div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Fill Opacity</span><span id="val-vor-fill" class="font-mono text-slateMuted">0.4</span></div>
+          <input id="in-vor-fill" type="range" min="0.0" max="0.9" step="0.02" value="0.4" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Stroke Opacity</span><span id="val-vor-stroke" class="font-mono text-slateMuted">0.9</span></div>
+          <input id="in-vor-stroke" type="range" min="0.0" max="1.0" step="0.05" value="0.9" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Stroke Width</span><span id="val-vor-swidth" class="font-mono text-slateMuted">1.2</span></div>
+          <input id="in-vor-swidth" type="range" min="0.5" max="3.5" step="0.1" value="1.2" class="studio-slider" />
+        </div>
+        <div>
+          <div class="flex justify-between mb-1"><span>Cell Inset</span><span id="val-vor-inset" class="font-mono text-slateMuted">4</span></div>
+          <input id="in-vor-inset" type="range" min="0" max="14" step="1" value="4" class="studio-slider" />
+        </div>
+      </div>
+
+      <!-- Palette -->
+      <div class="space-y-2.5 pt-3 border-t border-hairline">
+        <div class="font-mono text-[10px] uppercase tracking-widest text-slateMuted">Color Palette</div>
+        <div class="grid grid-cols-5 gap-1" id="vor-palette-group">
+          <button type="button" data-palette="terrain" class="vor-palette-btn px-1 py-1 rounded-md border text-[10px] font-mono bg-ink text-paper border-ink">Terrain</button>
+          <button type="button" data-palette="weather" class="vor-palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Weather</button>
+          <button type="button" data-palette="ocean" class="vor-palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Ocean</button>
+          <button type="button" data-palette="sunset" class="vor-palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Sunset</button>
+          <button type="button" data-palette="forest" class="vor-palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink">Forest</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ==================== HERO SECTION (FULL VIEWPORT GENERATIVE CANVAS) ==================== -->
+  <section id="hero" class="relative w-full h-screen min-h-[580px] flex items-center justify-center overflow-hidden border-b border-hairline">
+    <!-- Full-bleed Generative Canvas -->
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full block"></canvas>
+
+    <!-- Lower-left hero panel -->
+    <div class="relative z-10 pointer-events-none px-6 py-12 text-center hero-scrim rounded-full max-w-xl mx-auto">
+      <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-normal tracking-tight text-ink mb-4">
+        Aditya Muley
+      </h1>
+      <p class="text-base sm:text-lg text-slateMuted font-light tracking-wide">
+        Data scientist, strategist, builder.
+      </p>
+    </div>
+
+    <!-- Subtle Bottom Scroll Indicator -->
+    <a
+      href="#garden"
+      aria-label="Scroll to Garden"
+      class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-slateMuted hover:text-ink transition-colors group"
+    >
+      <span class="font-mono text-[10px] uppercase tracking-[0.2em]">Garden</span>
+      <svg class="w-4 h-4 animate-float-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m0 0l-5-5m5 5l5-5" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- ==================== MAIN EDITORIAL CONTENT ==================== -->
+  <main class="max-w-[820px] mx-auto px-5 sm:px-8">
+
+    <!-- ==================== SECTION 1: GARDEN ==================== -->
+    <section id="garden" class="py-20 sm:py-28 border-b border-hairline">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink mb-2">Garden</h2>
+          <p class="text-sm sm:text-base text-slateMuted">
+            Projects, experiments, and work at various stages of growth.
+          </p>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5" id="garden-filters" role="tablist" aria-label="Filter garden items">
+          <button type="button" data-filter="all" class="filter-pill px-3 py-1 rounded-full text-xs font-mono border border-ink bg-ink text-paper transition-colors">All</button>
+          <button type="button" data-filter="project" class="filter-pill px-3 py-1 rounded-full text-xs font-mono border border-hairline text-slateMuted hover:text-ink hover:border-ink/30 transition-colors">Project</button>
+          <button type="button" data-filter="research" class="filter-pill px-3 py-1 rounded-full text-xs font-mono border border-hairline text-slateMuted hover:text-ink hover:border-ink/30 transition-colors">Research</button>
+          <button type="button" data-filter="systems" class="filter-pill px-3 py-1 rounded-full text-xs font-mono border border-hairline text-slateMuted hover:text-ink hover:border-ink/30 transition-colors">Systems</button>
+        </div>
+      </div>
+
+      <!-- Garden Editorial List (Rendered by JS for clean filter & accordion behavior) -->
+      <div id="garden-list" class="divide-y divide-hairline border-t border-b border-hairline"></div>
+    </section>
+
+    <!-- ==================== SECTION 2: ABOUT ==================== -->
+    <section id="about" class="py-20 sm:py-28 border-b border-hairline">
+      <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink mb-8">About</h2>
+
+      <div class="space-y-5 text-[15px] sm:text-base leading-relaxed text-ink/90 max-w-[68ch]">
+        <p>
+          I am currently pursuing an <span class="font-medium text-ink">MSc in Data Science</span> at the School of Informatics, <span class="font-medium text-ink">University of Edinburgh</span> (2026–2027). My academic focus centers on Accelerated Natural Language Processing, Machine Learning Systems, Methods for Causal Inference, Neurosymbolic AI, and AI Ethics.
+        </p>
+        <p>
+          My work sits at the intersection of <span class="font-medium text-ink">technology and business strategy</span>—bridging rigorous data systems with commercial decision-making. Before moving to Edinburgh, I worked in retail customer analytics at <span class="font-medium text-ink">TRENT Ltd. (A Tata Enterprise)</span> in Mumbai, translating structured customer data into actionable commercial insights, and prior to that as a Performance Test Engineer at <span class="font-medium text-ink">Amdocs</span>, optimizing enterprise SQL queries and building automated load-testing pipelines.
+        </p>
+        <p>
+          Whether designing multi-agent NLP pipelines, tuning database performance, or exploring agentic workflows for scientific discovery, I care most about building systems that are grounded, interpretable, and genuinely useful to the people who rely on them.
+        </p>
+        <p class="pt-2 text-slateMuted text-sm sm:text-[15px]">
+          Outside of data and code, I am a former state-level traditional wooden-bow archer, an enthusiastic table tennis player, an avid reader, and a quiet advocate for minimalist, offline-first personal tools.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SECTION 3: CV ==================== -->
+    <section id="cv" class="py-20 sm:py-28">
+      <!-- Print-only header -->
+      <div class="print-header mb-6 pb-4 border-b border-hairline">
+        <h1 class="font-serif text-3xl text-ink">Aditya Muley</h1>
+        <p class="text-sm text-slateMuted mt-1">Edinburgh, UK · github.com/W1cked1nf1n1ty</p>
+      </div>
+
+      <div class="flex items-center justify-between gap-4 mb-12">
+        <h2 class="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-ink">CV</h2>
+        <button
+          type="button"
+          onclick="window.print()"
+          class="no-print inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-hairline bg-white/70 hover:bg-white hover:border-ink/40 text-xs font-mono text-ink transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 9V2h12v7M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2M6 14h12v8H6v-8z" />
+          </svg>
+          Print / Save PDF
+        </button>
+      </div>
+
+      <div class="space-y-14">
+        <!-- Education -->
+        <div>
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-slateMuted mb-6">Education</h3>
+          <div class="space-y-7">
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-6">
+              <div class="font-mono text-xs text-slateMuted pt-1">2026 – 2027</div>
+              <div>
+                <div class="font-medium text-ink">University of Edinburgh</div>
+                <div class="text-sm text-slateMuted">MSc in Data Science, School of Informatics</div>
+                <p class="text-sm text-ink/80 mt-2 leading-relaxed">
+                  Coursework: Accelerated Natural Language Processing, Machine Learning Systems, Methods for Causal Inference, Neurosymbolic AI, Case Studies in AI Ethics, Organisational Behaviour.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-6">
+              <div class="font-mono text-xs text-slateMuted pt-1">2020 – 2024</div>
+              <div>
+                <div class="font-medium text-ink">Pune Institute of Computer Technology (PICT)</div>
+                <div class="text-sm text-slateMuted">B.E. in Electronics &amp; Telecommunication Engineering · Honours in Data Science</div>
+                <p class="text-sm text-ink/80 mt-1.5">First Class with Distinction · 8.6 CGPA</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Experience -->
+        <div class="pt-2 border-t border-hairline">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-slateMuted my-6">Experience</h3>
+          <div class="space-y-8">
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-6">
+              <div class="font-mono text-xs text-slateMuted pt-1">May 2025 – Aug 2026</div>
+              <div>
+                <div class="font-medium text-ink">TRENT Ltd. (A Tata Enterprise) <span class="font-normal text-slateMuted">· Mumbai</span></div>
+                <div class="text-sm text-slateMuted">Data Scientist, Digital Data &amp; Customer Analytics</div>
+                <p class="text-sm text-ink/80 mt-2 leading-relaxed">
+                  Wrote SQL queries for structured data extraction, performed analytical modeling and pivot analysis in Excel, and translated customer analytics findings into clear recommendations for business stakeholders.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-6">
+              <div class="font-mono text-xs text-slateMuted pt-1">Jul 2024 – May 2025</div>
+              <div>
+                <div class="font-medium text-ink">Amdocs <span class="font-normal text-slateMuted">· Pune</span></div>
+                <div class="text-sm text-slateMuted">Performance Test Engineer</div>
+                <p class="text-sm text-ink/80 mt-2 leading-relaxed">
+                  Conducted large-scale load testing (LoadRunner, NeoLoad, JMeter) for Rogers Canada, optimized SQL queries for enterprise ERP systems, monitored system telemetry via Dynatrace, and built Python, WinRM, and Selenium test automation.
+                </p>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-6">
+              <div class="font-mono text-xs text-slateMuted pt-1">2022</div>
+              <div>
+                <div class="font-medium text-ink">Vodafone Intelligent Solutions</div>
+                <div class="text-sm text-slateMuted">Data Science Intern</div>
+                <p class="text-sm text-ink/80 mt-2 leading-relaxed">
+                  Built an interactive Recharge Analysis System dashboard using Python, NumPy, Pandas, and Streamlit to surface telecom recharge trends.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership & Activities -->
+        <div class="pt-2 border-t border-hairline">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-slateMuted my-6">Leadership &amp; Activities</h3>
+          <div class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-6">
+              <div class="font-mono text-xs text-slateMuted pt-0.5">2026 – Present</div>
+              <div>
+                <div class="font-medium text-ink text-sm">Statics Team Contributor</div>
+                <div class="text-sm text-slateMuted">Edinburgh University Formula Student (EUFS)</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-[140px_1fr] gap-1 sm:gap-6">
+              <div class="font-mono text-xs text-slateMuted pt-0.5">2026 – Present</div>
+              <div>
+                <div class="font-medium text-ink text-sm">Social Media Manager &amp; Automation Lead</div>
+                <div class="text-sm text-slateMuted">University of Edinburgh HydroBotics Society</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Stack & Certifications -->
+        <div class="pt-2 border-t border-hairline">
+          <h3 class="font-mono text-xs uppercase tracking-[0.16em] text-slateMuted my-6">Technical Stack &amp; Certifications</h3>
+          <div class="space-y-6">
+            <div>
+              <div class="text-xs font-mono text-slateMuted mb-3">Technologies</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">Python (Pandas, NumPy, Scikit-learn, PyTorch, Streamlit)</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">SQL</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">PySpark</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">Azure Databricks</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">Power BI</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">Excel (VBA, Pivot Tables)</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">Docker</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">Git</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">REST APIs</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">LoadRunner</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">JMeter</span>
+                <span class="px-2.5 py-1 rounded-md border border-hairline bg-white/70 text-xs font-mono text-ink">Dynatrace</span>
+              </div>
+            </div>
+
+            <div>
+              <div class="text-xs font-mono text-slateMuted mb-2.5">Certifications</div>
+              <ul class="space-y-1.5 text-sm text-ink/85 list-disc list-inside">
+                <li>Microsoft Certified: Azure Data Fundamentals</li>
+                <li>Google Certificates in Regression Analysis, Data Insights Translation, and Statistics</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== MINIMALIST FOOTER ==================== -->
+  <footer class="border-t border-hairline py-10 mt-8">
+    <div class="max-w-[820px] mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted font-mono">
+      <div class="flex items-center gap-2">
+        <span>© 2026 Aditya Muley</span>
+        <span aria-hidden="true">·</span>
+        <span>Edinburgh, UK</span>
+      </div>
+      <div class="flex items-center gap-5">
+        <a href="https://github.com/W1cked1nf1n1ty" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">GitHub</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-ink transition-colors">LinkedIn</a>
+        <a href="mailto:aditya.muley@example.com" class="hover:text-ink transition-colors">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== JAVASCRIPT: GENERATIVE ART ENGINE & GARDEN UI ==================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================================================
+       * 1. GARDEN DATA & INTERACTIVE ACCORDION + FILTERING
+       * ========================================================================= */
+      const gardenItems = [
+        {
+          id: 'agentic-ai',
+          category: 'research',
+          title: 'Agentic AI for Data Science & Scientific Discovery',
+          description: 'Exploring autonomous workflows and AI-assisted inquiry for Summer 2027 MSc dissertation research at Edinburgh.',
+          date: 'Dec 2026',
+          highlights: [
+            'Investigating how autonomous LLM-driven agents can formulate hypotheses, run iterative analyses, and verify statistical claims.',
+            'Focusing on reliability, evaluation harnesses, and human-in-the-loop checkpoints for scientific inquiry.'
+          ],
+          stack: ['Python', 'LLMs', 'Agentic Workflows', 'Causal Inference'],
+          linkLabel: 'Research in progress',
+          linkUrl: null
+        },
+        {
+          id: 'offline-journal',
+          category: 'project',
+          title: 'Offline-First Accountability & Journaling App',
+          description: 'Minimalist local-storage mobile utility for tracking sleep routines, calendar commitments, and daily time allocation with zero cloud dependencies.',
+          date: 'Nov 2026',
+          highlights: [
+            'Designed around strict privacy and zero-friction daily logging without accounts, trackers, or external sync.',
+            'Tracks sleep consistency, daily time blocks, and personal commitments in a calm, distraction-free interface.'
+          ],
+          stack: ['Local-First', 'Mobile UI', 'Offline Storage'],
+          linkLabel: 'Personal utility',
+          linkUrl: null
+        },
+        {
+          id: 'hydrobotics-rbac',
+          category: 'systems',
+          title: 'RBAC Workflow Automation for HydroBotics',
+          description: 'Automated Discord-Notion and Microsoft Teams/Loop pipelines with role-based access control for the University of Edinburgh HydroBotics society.',
+          date: 'Nov 2026',
+          highlights: [
+            'Connected Discord, Notion, Microsoft Teams, and Loop to streamline sub-team onboarding and task handoffs.',
+            'Implemented role-based access control (RBAC) so permissions stay synchronized across society workspaces.'
+          ],
+          stack: ['Automation', 'Discord API', 'Notion', 'MS Teams', 'RBAC'],
+          linkLabel: 'UoE HydroBotics',
+          linkUrl: null
+        },
+        {
+          id: 'multi-agent-nlp',
+          category: 'project',
+          title: 'Multi-Agent NLP Customer Feedback Engine',
+          description: 'Multi-agent review monitoring and feedback classification pipeline; Tata-level hackathon semi-finalist.',
+          date: 'Mar 2026',
+          highlights: [
+            'Architected a multi-agent NLP pipeline to ingest, classify, and route customer reviews by sentiment and operational theme.',
+            'Recognized as a Tata-level hackathon semi-finalist for practical retail applicability.'
+          ],
+          stack: ['Python', 'NLP', 'Multi-Agent Systems', 'LLMs'],
+          linkLabel: 'Hackathon Semi-Finalist',
+          linkUrl: null
+        },
+        {
+          id: 'resume-tuner',
+          category: 'project',
+          title: 'Resume_Tuner',
+          description: 'Python and Streamlit application built to tailor and evaluate technical resumes against target job descriptions.',
+          date: '2025',
+          highlights: [
+            'Compares candidate resumes against target role descriptions to highlight skill gaps and alignment opportunities.',
+            'Built with a fast, interactive Streamlit interface for iterative editing.'
+          ],
+          stack: ['Python', 'Streamlit', 'NLP'],
+          linkLabel: 'GitHub · W1cked1nf1n1ty',
+          linkUrl: 'https://github.com/W1cked1nf1n1ty'
+        },
+        {
+          id: 'ipl-predictor',
+          category: 'project',
+          title: 'IPL-Predictor',
+          description: 'End-to-end cricket match analytics and predictive modeling web app deployed with Streamlit and Supabase.',
+          date: '2024',
+          highlights: [
+            'Combines historical match data, feature engineering, and classification models to estimate win probabilities.',
+            'Backed by Supabase for data persistence and deployed via Streamlit.'
+          ],
+          stack: ['Python', 'Scikit-learn', 'Streamlit', 'Supabase'],
+          linkLabel: 'GitHub · W1cked1nf1n1ty',
+          linkUrl: 'https://github.com/W1cked1nf1n1ty'
+        },
+        {
+          id: 'erp-load-testing',
+          category: 'systems',
+          title: 'Enterprise ERP Query Optimization & Load Testing',
+          description: 'Large-scale performance engineering, SQL tuning, and Python/WinRM/Selenium test automation using LoadRunner, JMeter, NeoLoad, and Dynatrace.',
+          date: 'May 2025',
+          highlights: [
+            'Identified database bottlenecks and tuned complex SQL queries under peak enterprise load.',
+            'Automated end-to-end performance test execution and telemetry collection using Python, WinRM, Selenium, and Dynatrace.'
+          ],
+          stack: ['SQL', 'LoadRunner', 'JMeter', 'NeoLoad', 'Dynatrace', 'Python'],
+          linkLabel: 'Amdocs · Performance Engineering',
+          linkUrl: null
+        },
+        {
+          id: 'recharge-dashboard',
+          category: 'project',
+          title: 'Recharge Analysis System Dashboard',
+          description: 'Interactive telecom recharge analytics dashboard built with Python, Pandas, NumPy, and Streamlit during internship at Vodafone Intelligent Solutions.',
+          date: '2022',
+          highlights: [
+            'Transformed raw telecom recharge logs into interactive visual breakdowns of plan adoption and usage patterns.',
+            'Delivered as a self-contained Streamlit web app for stakeholder exploration.'
+          ],
+          stack: ['Python', 'Pandas', 'NumPy', 'Streamlit'],
+          linkLabel: 'Vodafone Intelligent Solutions',
+          linkUrl: null
+        }
+      ];
+
+      const gardenListEl = document.getElementById('garden-list');
+      const filterBtns = document.querySelectorAll('.filter-pill');
+      let activeFilter = 'all';
+
+      function renderGarden(filter) {
+        const filtered = filter === 'all'
+          ? gardenItems
+          : gardenItems.filter(item => item.category === filter);
+
+        gardenListEl.innerHTML = '';
+
+        filtered.forEach(item => {
+          const wrapper = document.createElement('article');
+          wrapper.className = 'garden-item group transition-colors hover:bg-black/[0.018]';
+          wrapper.setAttribute('data-open', 'false');
+
+          const highlightsHtml = item.highlights
+            .map(h => `<li class="text-sm text-ink/80 leading-relaxed">${h}</li>`)
+            .join('');
+
+          const stackHtml = item.stack
+            .map(t => `<span class="px-2 py-0.5 rounded border border-hairline bg-paper text-[11px] font-mono text-slateMuted">${t}</span>`)
+            .join('');
+
+          const linkHtml = item.linkUrl
+            ? `<a href="${item.linkUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs font-mono text-ink underline underline-offset-4 decoration-hairline hover:decoration-ink transition-colors">${item.linkLabel} ↗</a>`
+            : `<span class="text-xs font-mono text-slateMuted">${item.linkLabel}</span>`;
+
+          wrapper.innerHTML = `
+            <button type="button" class="garden-trigger w-full text-left py-4 px-2 -mx-2 rounded-lg focus:outline-none flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 sm:gap-6">
+              <div class="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-3.5 min-w-0">
+                <span class="inline-block w-fit shrink-0 font-mono text-[10px] lowercase px-2 py-0.5 rounded-full border border-hairline text-slateMuted bg-white/70">${item.category}</span>
+                <div class="min-w-0">
+                  <span class="font-medium text-[15px] text-ink group-hover:underline underline-offset-4 decoration-hairline">${item.title}</span>
+                  <p class="text-sm text-slateMuted mt-0.5 leading-snug">${item.description}</p>
+                </div>
+              </div>
+              <div class="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                <span class="font-mono text-xs text-slateMuted whitespace-nowrap">${item.date}</span>
+                <span class="chevron text-slateMuted text-xs transition-transform duration-200" aria-hidden="true">+</span>
+              </div>
+            </button>
+
+            <div class="garden-details">
+              <div class="garden-details-inner">
+                <div class="pb-5 pt-1 pl-0 sm:pl-[74px] pr-2 space-y-3">
+                  <ul class="list-disc list-inside space-y-1.5">${highlightsHtml}</ul>
+                  <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                    <div class="flex flex-wrap gap-1.5">${stackHtml}</div>
+                    <div>${linkHtml}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+
+          const trigger = wrapper.querySelector('.garden-trigger');
+          trigger.setAttribute('aria-expanded','false');
+          const chevron = wrapper.querySelector('.chevron');
+          trigger.addEventListener('click', () => {
+            const isOpen = wrapper.getAttribute('data-open') === 'true';
+            wrapper.setAttribute('data-open', isOpen ? 'false' : 'true');
+            trigger.setAttribute('aria-expanded',String(!isOpen));
+            chevron.textContent = isOpen ? '+' : '−';
+          });
+
+          gardenListEl.appendChild(wrapper);
+        });
+      }
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          filterBtns.forEach(b => {
+            const active = b.getAttribute('data-filter') === activeFilter;
+            b.className = active
+              ? 'filter-pill px-3 py-1 rounded-full text-xs font-mono border border-ink bg-ink text-paper transition-colors'
+              : 'filter-pill px-3 py-1 rounded-full text-xs font-mono border border-hairline text-slateMuted hover:text-ink hover:border-ink/30 transition-colors';
+          });
+          renderGarden(activeFilter);
+        });
+      });
+
+      renderGarden('all');
+
+      /* =========================================================================
+       * 2. FAST 2D SIMPLEX NOISE (SELF-CONTAINED)
+       * ========================================================================= */
+      const SimplexNoise = (function () {
+        const F2 = 0.5 * (Math.sqrt(3.0) - 1.0);
+        const G2 = (3.0 - Math.sqrt(3.0)) / 6.0;
+        const grad3 = [
+          [1, 1], [-1, 1], [1, -1], [-1, -1],
+          [1, 0], [-1, 0], [0, 1], [0, -1]
+        ];
+        const perm = new Uint8Array(512);
+        const p = new Uint8Array(256);
+        for (let i = 0; i < 256; i++) p[i] = i;
+        let seed = 1337;
+        for (let i = 255; i > 0; i--) {
+          seed = (seed * 16807) % 2147483647;
+          const j = seed % (i + 1);
+          const tmp = p[i]; p[i] = p[j]; p[j] = tmp;
+        }
+        for (let i = 0; i < 512; i++) perm[i] = p[i & 255];
+
+        return function noise2D(xin, yin) {
+          let n0 = 0, n1 = 0, n2 = 0;
+          const s = (xin + yin) * F2;
+          const i = Math.floor(xin + s);
+          const j = Math.floor(yin + s);
+          const t = (i + j) * G2;
+          const X0 = i - t;
+          const Y0 = j - t;
+          const x0 = xin - X0;
+          const y0 = yin - Y0;
+
+          let i1, j1;
+          if (x0 > y0) { i1 = 1; j1 = 0; }
+          else { i1 = 0; j1 = 1; }
+
+          const x1 = x0 - i1 + G2;
+          const y1 = y0 - j1 + G2;
+          const x2 = x0 - 1.0 + 2.0 * G2;
+          const y2 = y0 - 1.0 + 2.0 * G2;
+
+          const ii = i & 255;
+          const jj = j & 255;
+          const gi0 = perm[ii + perm[jj]] % 8;
+          const gi1 = perm[ii + i1 + perm[jj + j1]] % 8;
+          const gi2 = perm[ii + 1 + perm[jj + 1]] % 8;
+
+          let t0 = 0.5 - x0 * x0 - y0 * y0;
+          if (t0 >= 0) {
+            t0 *= t0;
+            n0 = t0 * t0 * (grad3[gi0][0] * x0 + grad3[gi0][1] * y0);
+          }
+          let t1 = 0.5 - x1 * x1 - y1 * y1;
+          if (t1 >= 0) {
+            t1 *= t1;
+            n1 = t1 * t1 * (grad3[gi1][0] * x1 + grad3[gi1][1] * y1);
+          }
+          let t2 = 0.5 - x2 * x2 - y2 * y2;
+          if (t2 >= 0) {
+            t2 *= t2;
+            n2 = t2 * t2 * (grad3[gi2][0] * x2 + grad3[gi2][1] * y2);
+          }
+          return 70.0 * (n0 + n1 + n2);
+        };
+      })();
+
+      /* =========================================================================
+       * 3. COLOR PALETTES
+       * ========================================================================= */
+      const PALETTES = {
+        terrain: ['#4352a0','#3987dc','#21bec5','#19d69c','#bbdb53','#ffae26'],
+        weather: ['#5979eb','#6edce1','#fbf0c3','#f88668'],
+        ocean: ['#485ec4','#039bd8','#4de1df','#cdffff'],
+        fire: ['#a6376e','#ff453a','#ff991c','#ffe582'],
+        mono: ['#566785','#f2f6ff'],
+
+        sunset:  ['#264653', '#E76F51', '#F4A261', '#E9C46A', '#D66853'],
+        forest:  ['#1B4332', '#2D6A4F', '#40916C', '#52B788', '#74C69D']
+      };
+
+      // Interpolate once per palette, then reuse a table for both renderers.
+      const ramps = {};
+      for(const [name,hex] of Object.entries(PALETTES)){
+        const rgb=hex.map(h=>h.slice(1).match(/../g).map(v=>parseInt(v,16)));
+        ramps[name]=Array.from({length:256},(_,i)=>{
+          const f=i*(rgb.length-1)/255, k=Math.min(rgb.length-2,Math.floor(f));
+          return 'rgb('+rgb[k].map((v,j)=>Math.round(v+(rgb[k+1][j]-v)*(f-k))).join(',')+')';
+        });
+      }
+      function samplePalette(name,t){return ramps[name][Math.max(0,Math.min(255,Math.round(t*255)))]}
+
+      /* =========================================================================
+       * 4. GENERATIVE CANVAS ENGINE (VECTOR + VORONOI)
+       * ========================================================================= */
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+
+      let width = 0;
+      let height = 0;
+      let dpr = 1;
+      let mode = 'vector'; // 'vector' | 'voronoi'
+      let time = 0;
+
+      const mouse = { x: -9999, y: -9999, active: false };
+
+      // Vector State
+      const vParams = {
+        count: 3100,
+        speed: 1.05,
+        size: 1,
+        opacity: 0.8,
+        fade: 0.08,
+        scale: 0.0038,
+        turbulence: 0.5,
+        wind: 2,
+        mouseRadius: 120,
+        mouseForce: 4,
+        palette: 'terrain',
+        colorBy: 'angle' // 'angle' | 'position' | 'speed'
+      };
+      let particles = [];
+
+      // Voronoi State
+      const vorParams = {
+        count: 72,
+        speed: 0.6,
+        fillOpacity: 0.4,
+        strokeOpacity: 0.9,
+        strokeWidth: 1.2,
+        inset: 4,
+        palette: 'terrain'
+      };
+      let sites = [];
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = rect.width;
+        height = rect.height;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        clearCanvasPaper();
+        if (mode === 'voronoi') {
+          initVoronoiSites();
+        } else {
+          initParticles();
+        }
+        prime();
+      }
+
+      function clearCanvasPaper() {
+        ctx.fillStyle = '#060916';
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      /* --- Vector Mode Logic --- */
+      function createParticle() {
+        const x = Math.random() * width;
+        const y = Math.random() * height;
+        return { x, y, px: x, py: y, vx: 0, vy: 0, life: Math.random() * 2000 };
+      }
+
+      function initParticles() {
+        particles = [];
+        for (let i = 0; i < vParams.count; i++) {
+          particles.push(createParticle());
+        }
+      }
+
+      function syncParticleCount() {
+        if (particles.length < vParams.count) {
+          while (particles.length < vParams.count) particles.push(createParticle());
+        } else if (particles.length > vParams.count) {
+          particles.length = vParams.count;
+        }
+      }
+
+      function stepVector(){
+        const v=vParams, k=v.scale, t=time*.025;
+        ctx.globalAlpha=v.fade;
+        ctx.fillStyle='#060916';
+        ctx.fillRect(0,0,width,height);
+        ctx.globalAlpha=v.opacity;
+        ctx.lineWidth=v.size;
+        ctx.lineCap='round';
+        const groups=Array.from({length:64},()=>[]);
+        for(const p of particles){
+          const x=p.x,y=p.y,X=x*k,Y=y*k;
+          const bend=.77*SimplexNoise(X+t,Y*.72-t)+.25*SimplexNoise(X*2.35-t,Y*2+t)+.28*Math.sin(4*X+Y+t);
+          const a=bend*v.turbulence*3.1;
+          let u=(v.wind+Math.cos(a))*v.speed,w=Math.sin(a)*v.speed*1.55;
+          if(mouse.active){
+            const dx=x-mouse.x,dy=y-mouse.y,d=Math.hypot(dx,dy)||1;
+            if(d<v.mouseRadius){
+              const f=v.mouseForce*(1-d/v.mouseRadius)**2/d;
+              u+=(dx-dy*.6)*f;w+=(dy+dx*.6)*f;
+            }
+          }
+          p.x+=u;p.y+=w;
+          const hue=v.colorBy==='position'?x/width:v.colorBy==='speed'?Math.hypot(u,w)/4:(Math.atan2(w,u)/Math.PI+1)/2;
+          groups[Math.min(63,Math.max(0,Math.floor(hue*64)))].push(x,y,p.x,p.y);
+          if(--p.life<=0 || p.x>width+2 || p.x< -2 || p.y< -2 || p.y>height+2){
+            p.x=p.life<=0||Math.random()<.26?Math.random()*width:v.wind>=0?0:width;
+            p.y=Math.random()*height;p.life=300+Math.random()*1700;
+          }
+        }
+        groups.forEach((g,i)=>{
+          if(!g.length)return;
+          ctx.beginPath();
+          for(let j=0;j<g.length;j+=4){ctx.moveTo(g[j],g[j+1]);ctx.lineTo(g[j+2],g[j+3])}
+          ctx.strokeStyle=samplePalette(v.palette,i/63);ctx.stroke();
+        });
+        ctx.globalAlpha=1;
+      }
+
+      function initVoronoiSites() {
+        sites = [];
+        for (let i = 0; i < vorParams.count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          sites.push({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            vx: Math.cos(angle) * (0.3 + Math.random() * 0.7),
+            vy: Math.sin(angle) * (0.3 + Math.random() * 0.7),
+            hueOffset: i / Math.max(1, vorParams.count)
+          });
+        }
+      }
+
+      function syncVoronoiCount() {
+        if (sites.length < vorParams.count) {
+          while (sites.length < vorParams.count) {
+            const angle = Math.random() * Math.PI * 2;
+            sites.push({
+              x: Math.random() * width,
+              y: Math.random() * height,
+              vx: Math.cos(angle) * (0.3 + Math.random() * 0.7),
+              vy: Math.sin(angle) * (0.3 + Math.random() * 0.7),
+              hueOffset: Math.random()
+            });
+          }
+        } else if (sites.length > vorParams.count) {
+          sites.length = vorParams.count;
+        }
+      }
+
+      // Clip a convex polygon against the half-plane closer to (sx, sy) than (ox, oy)
+      function clipPolygonByBisector(poly, sx, sy, ox, oy) {
+        const mx = (sx + ox) * 0.5;
+        const my = (sy + oy) * 0.5;
+        const nx = ox - sx;
+        const ny = oy - sy;
+
+        const out = [];
+        const len = poly.length;
+        if (len === 0) return out;
+        const margin=.75*vorParams.inset*Math.hypot(nx,ny);
+
+        for (let i = 0; i < len; i++) {
+          const a = poly[i];
+          const b = poly[(i + 1) % len];
+          const da = (a[0] - mx) * nx + (a[1] - my) * ny + margin;
+          const db = (b[0] - mx) * nx + (b[1] - my) * ny + margin;
+
+          if (da <= 0) {
+            out.push(a);
+            if (db > 0) {
+              const t = da / (da - db);
+              out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
+            }
+          } else if (db <= 0) {
+            const t = da / (da - db);
+            out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
+          }
+        }
+        return out;
+      }
+
+      // Shift each bisector inward by the same pixel distance for even gutters.
+
+      function stepVoronoi() {
+        clearCanvasPaper();
+
+        // Update drifting seed points
+        for (let i = 0; i < sites.length; i++) {
+          const s = sites[i];
+          s.x += s.vx * vorParams.speed;
+          s.y += s.vy * vorParams.speed;
+
+          // Subtle mouse repulsion
+          if (mouse.active) {
+            const dx = s.x - mouse.x;
+            const dy = s.y - mouse.y;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 180 * 180 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              const push = (1 - dist / 180) * 1.4;
+              s.x += (dx / dist) * push;
+              s.y += (dy / dist) * push;
+            }
+          }
+
+          if (s.x < 10) { s.x = 10; s.vx *= -1; }
+          if (s.x > width - 10) { s.x = width - 10; s.vx *= -1; }
+          if (s.y < 10) { s.y = 10; s.vy *= -1; }
+          if (s.y > height - 10) { s.y = height - 10; s.vy *= -1; }
+        }
+
+        const b=vorParams.inset*.75;
+        const bounds=[[b,b],[width-b,b],[width-b,height-b],[b,height-b]];
+
+        for (let i = 0; i < sites.length; i++) {
+          const s = sites[i];
+          let poly = bounds;
+
+          for (let j = 0; j < sites.length; j++) {
+            if (i === j) continue;
+            const o = sites[j];
+            poly = clipPolygonByBisector(poly, s.x, s.y, o.x, o.y);
+            if (poly.length === 0) break;
+          }
+
+          if (poly.length < 3) continue;
+          const drawnPoly=poly;
+
+          const colorT=.5+.495*Math.sin(s.hueOffset*Math.PI*2+time*.24);
+          const color=samplePalette(vorParams.palette,colorT);
+          ctx.lineJoin='round';
+
+          ctx.beginPath();
+          ctx.moveTo(drawnPoly[0][0], drawnPoly[0][1]);
+          for (let k = 1; k < drawnPoly.length; k++) {
+            ctx.lineTo(drawnPoly[k][0], drawnPoly[k][1]);
+          }
+          ctx.closePath();
+
+          if (vorParams.fillOpacity > 0) {
+            ctx.globalAlpha = vorParams.fillOpacity;
+            ctx.fillStyle = color;
+            ctx.fill();
+          }
+          if (vorParams.strokeOpacity > 0) {
+            ctx.globalAlpha = vorParams.strokeOpacity;
+            ctx.strokeStyle = color;
+            ctx.lineWidth = vorParams.strokeWidth;
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      /* --- Animation Loop --- */
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+      let previous=0,dirty=true;
+      function animate(now){
+        requestAnimationFrame(animate);
+        if(scrollY>=height || document.hidden || (reduced.matches&&!dirty))return;
+        if(now-previous<15 && !dirty)return;
+        previous=now;time+=1/60;
+        if(mode==='vector')stepVector();else stepVoronoi();
+        dirty=false;
+      }
+      function prime(){
+        dirty=true;
+        if(mode==='vector')for(let i=0;i<25;i++)stepVector();
+      }
+
+      /* --- Mouse & Touch Listeners on Hero --- */
+      const heroSection = document.getElementById('hero');
+      function updatePointer(clientX, clientY) {
+        const rect = canvas.getBoundingClientRect();
+        mouse.x = clientX - rect.left;
+        mouse.y = clientY - rect.top;
+        mouse.active = true;
+      }
+      heroSection.addEventListener('mousemove', e => updatePointer(e.clientX, e.clientY));
+      heroSection.addEventListener('mouseleave', () => { mouse.active = false; });
+      heroSection.addEventListener('touchstart', e => {
+        if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      heroSection.addEventListener('touchmove', e => {
+        if (e.touches.length > 0) updatePointer(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+      heroSection.addEventListener('touchend', () => { mouse.active = false; });
+
+      /* =========================================================================
+       * 5. MODE TOGGLE & FLOATING CONTROL PANEL BINDINGS
+       * ========================================================================= */
+      const btnVector = document.getElementById('btn-mode-vector');
+      const btnVoronoi = document.getElementById('btn-mode-voronoi');
+      const btnTogglePanel = document.getElementById('btn-toggle-panel');
+      const btnClosePanel = document.getElementById('btn-close-panel');
+      const controlPanel = document.getElementById('control-panel');
+      const panelModeLabel = document.getElementById('panel-mode-label');
+      const controlsVector = document.getElementById('controls-vector');
+      const controlsVoronoi = document.getElementById('controls-voronoi');
+
+      function setMode(newMode) {
+        if (mode === newMode) return;
+        mode = newMode;
+        clearCanvasPaper();
+
+        if (mode === 'vector') {
+          btnVector.className = 'px-2.5 py-1 rounded-full transition-colors bg-ink text-paper';
+          btnVector.setAttribute('aria-pressed', 'true');
+          btnVoronoi.className = 'px-2.5 py-1 rounded-full transition-colors text-slateMuted hover:text-ink';
+          btnVoronoi.setAttribute('aria-pressed', 'false');
+          panelModeLabel.textContent = 'Vector Field';
+          controlsVector.classList.remove('hidden');
+          controlsVoronoi.classList.add('hidden');
+          initParticles();
+        } else {
+          btnVoronoi.className = 'px-2.5 py-1 rounded-full transition-colors bg-ink text-paper';
+          btnVoronoi.setAttribute('aria-pressed', 'true');
+          btnVector.className = 'px-2.5 py-1 rounded-full transition-colors text-slateMuted hover:text-ink';
+          btnVector.setAttribute('aria-pressed', 'false');
+          panelModeLabel.textContent = 'Voronoi Tessellation';
+          controlsVoronoi.classList.remove('hidden');
+          controlsVector.classList.add('hidden');
+          initVoronoiSites();
+        }
+        prime();
+      }
+
+      btnVector.addEventListener('click', () => setMode('vector'));
+      btnVoronoi.addEventListener('click', () => setMode('voronoi'));
+
+      function togglePanel(forceState) {
+        const isHidden = controlPanel.classList.contains('hidden');
+        const shouldOpen = typeof forceState === 'boolean' ? forceState : isHidden;
+        controlPanel.classList.toggle('hidden', !shouldOpen);
+        btnTogglePanel.setAttribute('aria-expanded', String(shouldOpen));
+      }
+
+      btnTogglePanel.addEventListener('click', () => togglePanel());
+      btnClosePanel.addEventListener('click', () => togglePanel(false));
+
+      // Helper to bind range slider
+      function bindSlider(inputId, valId, targetObj, key, onUpdate) {
+        const input = document.getElementById(inputId);
+        const val = document.getElementById(valId);
+        input.setAttribute('aria-label',val.previousElementSibling.textContent);
+        input.addEventListener('input', () => {
+          const num = parseFloat(input.value);
+          targetObj[key] = num;
+          val.textContent = input.value;
+          if (onUpdate) onUpdate(num);
+        });
+      }
+
+      // Vector sliders
+      bindSlider('in-v-count', 'val-v-count', vParams, 'count', syncParticleCount);
+      bindSlider('in-v-speed', 'val-v-speed', vParams, 'speed');
+      bindSlider('in-v-size', 'val-v-size', vParams, 'size');
+      bindSlider('in-v-opacity', 'val-v-opacity', vParams, 'opacity');
+      bindSlider('in-v-fade', 'val-v-fade', vParams, 'fade');
+      bindSlider('in-v-scale', 'val-v-scale', vParams, 'scale');
+      bindSlider('in-v-turb', 'val-v-turb', vParams, 'turbulence');
+      bindSlider('in-v-wind', 'val-v-wind', vParams, 'wind');
+      bindSlider('in-v-mrad', 'val-v-mrad', vParams, 'mouseRadius');
+      bindSlider('in-v-mforce', 'val-v-mforce', vParams, 'mouseForce');
+
+      document.getElementById('btn-clear-canvas').addEventListener('click', clearCanvasPaper);
+
+      // Vector palette buttons
+      document.querySelectorAll('#v-palette-group .palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          vParams.palette = btn.getAttribute('data-palette');
+          document.querySelectorAll('#v-palette-group .palette-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'palette-btn px-1 py-1 rounded-md border text-[10px] font-mono bg-ink text-paper border-ink'
+              : 'palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink';
+          });
+        });
+      });
+
+      // Vector colorBy buttons
+      document.querySelectorAll('#v-colorby-group .colorby-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          vParams.colorBy = btn.getAttribute('data-colorby');
+          document.querySelectorAll('#v-colorby-group .colorby-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'colorby-btn py-1 rounded-md border text-[10px] font-mono bg-ink text-paper border-ink'
+              : 'colorby-btn py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink';
+          });
+        });
+      });
+
+      // Voronoi sliders
+      bindSlider('in-vor-count', 'val-vor-count', vorParams, 'count', syncVoronoiCount);
+      bindSlider('in-vor-speed', 'val-vor-speed', vorParams, 'speed');
+      bindSlider('in-vor-fill', 'val-vor-fill', vorParams, 'fillOpacity');
+      bindSlider('in-vor-stroke', 'val-vor-stroke', vorParams, 'strokeOpacity');
+      bindSlider('in-vor-swidth', 'val-vor-swidth', vorParams, 'strokeWidth');
+      bindSlider('in-vor-inset', 'val-vor-inset', vorParams, 'inset');
+
+      // Voronoi palette buttons
+      document.querySelectorAll('#vor-palette-group .vor-palette-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          vorParams.palette = btn.getAttribute('data-palette');
+          document.querySelectorAll('#vor-palette-group .vor-palette-btn').forEach(b => {
+            const active = b === btn;
+            b.className = active
+              ? 'vor-palette-btn px-1 py-1 rounded-md border text-[10px] font-mono bg-ink text-paper border-ink'
+              : 'vor-palette-btn px-1 py-1 rounded-md border text-[10px] font-mono border-hairline text-slateMuted hover:text-ink';
+          });
+        });
+      });
+
+      // Initialize on window load and handle resize
+      const topBar=document.querySelector('header');
+      function onScroll(){topBar.classList.toggle('scrolled',scrollY>32)}
+      addEventListener('scroll',onScroll,{passive:true});onScroll();
+      addEventListener('keydown',e=>{if(e.key==='Escape')togglePanel(false)});
+      controlPanel.addEventListener('input',()=>{dirty=true;if(reduced.matches){clearCanvasPaper();prime()}});
+      controlPanel.addEventListener('click',()=>{dirty=true;if(reduced.matches)prime()});
+      document.querySelector('[data-colorby="position"]').click();
+      new ResizeObserver(resizeCanvas).observe(heroSection);
+      resizeCanvas();
+      requestAnimationFrame(animate);
+
+    })();
+  </script>
+</body>
+</html>
+
